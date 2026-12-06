@@ -12,6 +12,10 @@ double massFromDensity(double rho, double v) {
 double volumeFromDensity(double m, double rho) {
 	return m / rho;
 }
+// Рассчет плотности
+double density(double m, double v) {
+	return m / v;
+}
 // ===== Главная функция: меню =====
 int main() {
 	int choice;
@@ -20,6 +24,7 @@ int main() {
 		cout << "\n=== Вариант 27: расчёты для плотности ===\n";
 		cout << "1. Масса\n";
 		cout << "2. Объём\n";
+		cout << "3. Плотность\n";
 		cout << "0. Выход\n";
 		cout << "Выберите пункт: ";
 		cin >> choice;
@@ -27,7 +32,7 @@ int main() {
 		case 1:
 			cout << "Введите величины rho и v: ";
 			cin >> rho >> v;
-			cout << "Масса = " << massFromDensity(rho, v) << "\n";
+			cout << "Масса = " << massFromDensity(rho, v) << " кг\n";
 			break;
 		case 2:
 			cout << "Введите величины m и rho: ";
@@ -36,7 +41,17 @@ int main() {
 				cout << "Плотность не может быть равна 0 ";
 			}
 			else {
-				cout << "Объём = " << volumeFromDensity(m, rho) << "\n";
+				cout << "Объём = " << volumeFromDensity(m, rho) << " м3\n";
+			}
+			break;
+		case 3:
+			cout << "Введите величины m и v: ";
+			cin >> m >> v;
+			if (v == 0) {
+				cout << "Объём не может быть равен 0 ";
+			}
+			else {
+				cout << "Плотность = " << density(m, v) << " кг/м3\n";
 			}
 			break;
 		case 0:
